@@ -1,0 +1,8 @@
+.screen-calculator{
+    display: flex;
+    font-size: 24px;
+    color:blanchedalmond;
+    align-items: center;
+    background-color:  #252d44;
+    width: 100px;
+}
