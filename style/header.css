@@ -1,7 +1,7 @@
 .header-calculator{
     display: flex;
     flex-direction: row;
-    gap: 300px;
+    justify-content: space-between;
     
 
 }
