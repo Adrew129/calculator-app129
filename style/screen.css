@@ -1,12 +1,16 @@
 .screen-calculator{
     display: flex;
-    font-size: 24px;
+    font-size: 28px;
     color:blanchedalmond;
     align-items: center;
     justify-content: end;
-    background-color:  #252d44;
-    width: 96%;
-    height: 80px;
+    background-color:  #1e2439;
+    width: 97%;
+    height: 100px;
     padding: 8px 8px;
     border-radius: 8px;
+}
+.outputValue{
+    margin-right: 16px;
+    font-weight: bold;
 }

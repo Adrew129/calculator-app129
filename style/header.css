@@ -9,6 +9,7 @@
     display: flex;
     align-items: end;
     font-size: 18px;
+    font-weight: bold;
     color: blanchedalmond;
 
 }
@@ -23,10 +24,12 @@
     align-items: end;
     font-size: 10px;
     color:  blanchedalmond;
+    font-weight: bold;
 }
 .theme-values{
     display: flex;
     flex-direction: column;
+    grid-column: 12px;
     
 }
 
@@ -36,20 +39,24 @@
 .numbers{
     display: flex;
     flex-direction: row;
-    gap: 8px;
-    font-size: 16px;
+    gap: 6px;
+    font-size: 10px;
     color:  blanchedalmond;
+    font-weight: bold;
+    width: 90%;
+    align-items: center;
 }
 .switch{
     display: flex;
     align-items: stretch;
     background-color: #252d44;
     border-radius: 4px;
-    padding: 2px 2px;
+    padding: 3px 3px 3px 3px;
+    width: 90%;
 }
 .knob{
-    width: 8px;
-    height: 8px;
-    border-radius: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 4px;
     background-color: #d03f2f;
 }
