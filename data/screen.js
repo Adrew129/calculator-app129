@@ -1,21 +1,67 @@
-import
-
+import { addToScreen } from "../script/screen.js";
 let keyHtml="";
+let firstValue="";
+let secondValue="";
+let valueOfOperation=["+","-","/","X"];
 document.querySelectorAll('.btn-calc').forEach((button)=>{
 button.addEventListener("click",()=>{
     
     const buttonValue=button.textContent.trim();
-    const keyValue=['.','/','X','-','+','DEL','RESET','='];
-    if(keyValue.includes(buttonValue)){
+    if(buttonValue==="="){
+        if(keyHtml===""){
+            console.log("Bro acha masiara utaanzaje na = sasa");
+        }else{
+            if(keyHtml.includes('+')){
+                const plusPart=keyHtml.split('+');
+                for(let i=0;i<plusPart.length;i++){
+                    if(valueOfOperation.includes(plusPart[i])){
 
-        if(buttonValue==="."){
-
+                    }
+                    console.log(plusPart);
+                }
+                
+            }
+            else if(keyHtml.includes('-')){
+                const plusPart=keyHtml.split('-');
+                console.log(plusPart);
+            }
+            else if(keyHtml.includes('X')){
+                const plusPart=keyHtml.split('X');
+                console.log(plusPart);
+            }
+            else if(keyHtml.includes('÷')){
+                const plusPart=keyHtml.split('÷');
+                console.log(plusPart);
+            }
+            
+            
         }
-        console.log("Hello not number");
 
     }else{
-        keyHtml+=buttonValue;
-        document.querySelector('.outputValue').textContent=keyHtml;
+        if(valueOfOperation.includes(buttonValue)){
+            if(buttonValue==="/"){
+                keyHtml+="÷";
+                 addToScreen(keyHtml);
+            }
+            else if(buttonValue==="+"){
+                keyHtml+=buttonValue;
+                addToScreen(keyHtml);
+            }
+            else if(buttonValue==="X"){
+                keyHtml+=buttonValue;
+                addToScreen(keyHtml);
+            }
+            else if(buttonValue==="-"){
+                keyHtml+=buttonValue;
+                addToScreen(keyHtml);
+            }
+        }
+        else{
+              keyHtml+=buttonValue;
+              addToScreen(keyHtml);
+        }
+        
+
     }
     
   });
