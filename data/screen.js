@@ -1,69 +1,103 @@
 import { addToScreen } from "../script/screen.js";
 let keyHtml="";
-let firstValue="";
+let functionValue="";
 let secondValue="";
+let currentValue="";
+const token=[];
+
 let valueOfOperation=["+","-","/","X"];
 document.querySelectorAll('.btn-calc').forEach((button)=>{
 button.addEventListener("click",()=>{
     
     const buttonValue=button.textContent.trim();
-    if(buttonValue==="="){
-        if(keyHtml===""){
-            console.log("Bro acha masiara utaanzaje na = sasa");
-        }else{
-            if(keyHtml.includes('+')){
-                const plusPart=keyHtml.split('+');
-                for(let i=0;i<plusPart.length;i++){
-                    if(valueOfOperation.includes(plusPart[i])){
+    if(buttonValue==="RESET"){
 
-                    }
-                    console.log(plusPart);
-                }
-                
-            }
-            else if(keyHtml.includes('-')){
-                const plusPart=keyHtml.split('-');
-                console.log(plusPart);
-            }
-            else if(keyHtml.includes('X')){
-                const plusPart=keyHtml.split('X');
-                console.log(plusPart);
-            }
-            else if(keyHtml.includes('÷')){
-                const plusPart=keyHtml.split('÷');
-                console.log(plusPart);
-            }
-            
-            
-        }
+        token.splice(0,token.length);
+        keyHtml =""
+        addToScreen(keyHtml);
+    }
+    else if(buttonValue==="="){
+        let priviousValue;
+        let priviousOfprevious;
+        let nextValue;
+        token.push(currentValue);
 
-    }else{
+        correctAnswer(token);
+    }
+    else{
         if(valueOfOperation.includes(buttonValue)){
-            if(buttonValue==="/"){
-                keyHtml+="÷";
-                 addToScreen(keyHtml);
-            }
-            else if(buttonValue==="+"){
-                keyHtml+=buttonValue;
-                addToScreen(keyHtml);
-            }
-            else if(buttonValue==="X"){
-                keyHtml+=buttonValue;
-                addToScreen(keyHtml);
-            }
-            else if(buttonValue==="-"){
-                keyHtml+=buttonValue;
-                addToScreen(keyHtml);
-            }
+            token.push(currentValue);
+            token.push(buttonValue);
+            currentValue="";
         }
         else{
-              keyHtml+=buttonValue;
-              addToScreen(keyHtml);
+            currentValue += buttonValue;
+
+        }
+        if(buttonValue==='/'){
+           keyHtml+="÷";
+           addToScreen(keyHtml);
+ 
+        }
+        else{
+            keyHtml+=buttonValue;
+            addToScreen(keyHtml);
         }
         
 
+
     }
+
     
   });
 
 });
+
+
+function correctAnswer(tokenArray){
+
+    let suggemntValue=tokenArray;
+
+    function calc(a,b, op){
+        let num1=Number(a);
+        let num2=Number(b);
+        if(op==='/'){
+            return num1/num2;
+        }
+        else if(op==='X'){
+            return num1*num2;
+        }
+        else if(op==='+'){
+            return num1+num2;
+        }
+        else if(op==='-'){
+            return num1-num2;
+        }
+    }
+
+    while(suggemntValue.includes("/")){
+        let i=suggemntValue.indexOf("/");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"/");
+        suggemntValue.splice(i-1,3,res);
+    }
+
+    while(suggemntValue.includes("X")){
+        let i=suggemntValue.indexOf("X");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"X");
+        suggemntValue.splice(i-1,3,res);
+    }
+    while(suggemntValue.includes("-")){
+        let i=suggemntValue.indexOf("-");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"-");
+        suggemntValue.splice(i-1,3,res);
+    }
+    
+
+   while(suggemntValue.includes("+")){
+        let i=suggemntValue.indexOf("+");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"+");
+        suggemntValue.splice(i-1,3,res);
+    }
+    
+    document.querySelector(".screen-calculator").innerHTML+=`<div class="answerValue"></div><span>${suggemntValue}</span><div>`
+}

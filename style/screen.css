@@ -1,8 +1,9 @@
 .screen-calculator{
     display: flex;
+    flex-direction: column;
     font-size: 28px;
     color:blanchedalmond;
-    align-items: center;
+    align-items: last baseline;
     justify-content: end;
     background-color:  #1e2439;
     width: 97%;
@@ -13,4 +14,7 @@
 .outputValue{
     margin-right: 16px;
     font-weight: bold;
+}
+.answerValue{
+    justify-content: end;
 }
