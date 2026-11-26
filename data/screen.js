@@ -13,7 +13,8 @@ button.addEventListener("click",()=>{
     if(buttonValue==="RESET"){
 
         token.splice(0,token.length);
-        keyHtml =""
+        keyHtml ="";
+        currentValue="";
         addToScreen(keyHtml);
     }
     else if(buttonValue==="="){
@@ -24,6 +25,20 @@ button.addEventListener("click",()=>{
 
         correctAnswer(token);
     }
+    else if(buttonValue==="DEL"){
+    if(keyHtml===""){
+        return;
+    }
+    if(currentValue===""){
+        token.pop();
+        currentValue = token.pop();
+    }
+    else{
+        currentValue = currentValue.slice(0,-1);
+    }
+    keyHtml = keyHtml.slice(0,-1);
+    addToScreen(keyHtml);
+}
     else{
         if(valueOfOperation.includes(buttonValue)){
             token.push(currentValue);
