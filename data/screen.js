@@ -1,9 +1,12 @@
-import { addToScreen } from "../script/screen.js";
+import { addToScreen , showCorrectAnswer } from "../script/screen.js";
 let keyHtml="";
 let functionValue="";
-let secondValue="";
+let result;
 let currentValue="";
+let suggemntValue=[];
 const token=[];
+let previousQuestion=[];
+let justCalculated=false;
 
 let valueOfOperation=["+","-","/","X"];
 document.querySelectorAll('.btn-calc').forEach((button)=>{
@@ -15,15 +18,25 @@ button.addEventListener("click",()=>{
         token.splice(0,token.length);
         keyHtml ="";
         currentValue="";
+        justCalculated=false;
         addToScreen(keyHtml);
+        showCorrectAnswer("")
     }
     else if(buttonValue==="="){
-        let priviousValue;
-        let priviousOfprevious;
-        let nextValue;
-        token.push(currentValue);
+        if(keyHtml===""||currentValue===""){
+            return;
+        }
 
-        correctAnswer(token);
+        justCalculated=true;
+        token.push(currentValue);
+        previousQuestion=token;
+        result=correctAnswer(token)[0];
+        showCorrectAnswer(result);
+        token.length=0;
+        currentValue = String(result);
+        keyHtml = String(result);
+        addToScreen(keyHtml);
+
     }
     else if(buttonValue==="DEL"){
     if(keyHtml===""){
@@ -44,9 +57,18 @@ button.addEventListener("click",()=>{
             token.push(currentValue);
             token.push(buttonValue);
             currentValue="";
+            justCalculated=false;
+            
         }
         else{
-            currentValue += buttonValue;
+            if(justCalculated){
+                currentValue = "";
+                keyHtml = "";
+                token.length = 0;
+            }
+                currentValue += buttonValue;
+                justCalculated=false;
+            
 
         }
         if(buttonValue==='/'){
@@ -55,6 +77,7 @@ button.addEventListener("click",()=>{
  
         }
         else{
+            showCorrectAnswer(" ");
             keyHtml+=buttonValue;
             addToScreen(keyHtml);
         }
@@ -71,7 +94,7 @@ button.addEventListener("click",()=>{
 
 function correctAnswer(tokenArray){
 
-    let suggemntValue=tokenArray;
+    suggemntValue=tokenArray;
 
     function calc(a,b, op){
         let num1=Number(a);
@@ -114,5 +137,6 @@ function correctAnswer(tokenArray){
         suggemntValue.splice(i-1,3,res);
     }
     
-    document.querySelector(".screen-calculator").innerHTML+=`<div class="answerValue"></div><span>${suggemntValue}</span><div>`
+return suggemntValue;
 }
+
