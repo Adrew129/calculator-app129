@@ -1,4 +1,4 @@
-body{
+.theme-1{
     background-color:#414862;
     font-family: 'Roboto', Arial, Helvetica, sans-serif;
 }
@@ -17,4 +17,11 @@ body{
     width: 500px;
     row-gap: 20px;
     
+}
+
+/* theme 2 feture or properties */
+
+.theme-2{
+    background-color:#E5E5E5;
+    font-family: 'Roboto', Arial, Helvetica, sans-serif;
 }

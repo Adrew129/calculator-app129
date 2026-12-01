@@ -5,7 +5,7 @@
     
 
 }
-.title-div{
+.title-div-them1{
     display: flex;
     align-items: end;
     font-size: 18px;
@@ -13,13 +13,13 @@
     color: blanchedalmond;
 
 }
-.mode-div{
+.mode-div-them{
     display: flex;
     gap: 12px;
 }
 
 
-.title-theme{
+.title-theme1{
     display: flex;
     align-items: end;
     font-size: 10px;
@@ -49,7 +49,7 @@
 .switch{
     display: flex;
     align-items: stretch;
-    justify-content: end;
+    justify-content: start;
     background-color: #252d44;
     border-radius: 4px;
     padding: 3px 3px 3px 3px;
@@ -60,4 +60,17 @@
     height: 10px;
     border-radius: 4px;
     background-color: #d03f2f;
+}
+
+/* theme 2 feture or properties */
+
+
+
+
+.title-theme2{
+    display: flex;
+    align-items: end;
+    font-size: 10px;
+    color:  black;
+    font-weight: bold;
 }
