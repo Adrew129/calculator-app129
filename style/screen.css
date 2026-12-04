@@ -2,10 +2,10 @@
     display: flex;
     flex-direction: column;
     font-size: 28px;
-    color:blanchedalmond;
+    color:var(--ley);
     align-items: last baseline;
     justify-content: end;
-    background-color:  #1e2439;
+    background-color:  var(--screen);
     width: 97%;
     height: 100px;
     padding: 8px 8px;
