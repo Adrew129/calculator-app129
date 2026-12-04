@@ -11,6 +11,7 @@ export const themes = {
         "--key-text": "#36362c", "--special": "#378187", "--special-shadow": "#1b5f65",
         "--equal": "#ca5502", "--equal-shadow": "#893901", "--text": "#36362c"
     },
+    
     3: {
         "--bg": "#170626", "--screen": "#1e0836", "--keypad": "#1d0934",
         "--knob": "#00decf", "--key": "#331b4d", "--key-shadow": "#881c9e",
