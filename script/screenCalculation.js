@@ -1,1 +1,142 @@
-document.querySelector(".")
+import { addToScreen , showCorrectAnswer } from "./screen.js";
+let keyHtml="";
+let functionValue="";
+let result;
+let currentValue="";
+let suggemntValue=[];
+const token=[];
+let previousQuestion=[];
+let justCalculated=false;
+
+let valueOfOperation=["+","-","/","X"];
+document.querySelectorAll('.btn-calc').forEach((button)=>{
+button.addEventListener("click",()=>{
+    
+    const buttonValue=button.textContent.trim();
+    if(buttonValue==="RESET"){
+
+        token.splice(0,token.length);
+        keyHtml ="";
+        currentValue="";
+        justCalculated=false;
+        addToScreen(keyHtml);
+        showCorrectAnswer("")
+    }
+    else if(buttonValue==="="){
+        if(keyHtml===""||currentValue===""){
+            return;
+        }
+
+        justCalculated=true;
+        token.push(currentValue);
+        previousQuestion=token;
+        result=correctAnswer(token)[0];
+        showCorrectAnswer(result);
+        token.length=0;
+        currentValue = String(result);
+        keyHtml = String(result);
+        addToScreen(keyHtml);
+
+    }
+    else if(buttonValue==="DEL"){
+    if(keyHtml===""){
+        return;
+    }
+    if(currentValue===""){
+        token.pop();
+        currentValue = token.pop();
+    }
+    else{
+        currentValue = currentValue.slice(0,-1);
+    }
+    keyHtml = keyHtml.slice(0,-1);
+    addToScreen(keyHtml);
+}
+    else{
+        if(valueOfOperation.includes(buttonValue)){
+            token.push(currentValue);
+            token.push(buttonValue);
+            currentValue="";
+            justCalculated=false;
+            
+        }
+        else{
+            if(justCalculated){
+                currentValue = "";
+                keyHtml = "";
+                token.length = 0;
+            }
+                currentValue += buttonValue;
+                justCalculated=false;
+            
+
+        }
+        if(buttonValue==='/'){
+           keyHtml+="÷";
+           addToScreen(keyHtml);
+ 
+        }
+        else{
+            showCorrectAnswer(" ");
+            keyHtml+=buttonValue;
+            addToScreen(keyHtml);
+        }
+        
+
+
+    }
+
+    
+  });
+
+});
+
+
+function correctAnswer(tokenArray){
+
+    suggemntValue=tokenArray;
+
+    function calc(a,b, op){
+        let num1=Number(a);
+        let num2=Number(b);
+        if(op==='/'){
+            return num1/num2;
+        }
+        else if(op==='X'){
+            return num1*num2;
+        }
+        else if(op==='+'){
+            return num1+num2;
+        }
+        else if(op==='-'){
+            return num1-num2;
+        }
+    }
+
+    while(suggemntValue.includes("/")){
+        let i=suggemntValue.indexOf("/");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"/");
+        suggemntValue.splice(i-1,3,res);
+    }
+
+    while(suggemntValue.includes("X")){
+        let i=suggemntValue.indexOf("X");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"X");
+        suggemntValue.splice(i-1,3,res);
+    }
+    while(suggemntValue.includes("-")){
+        let i=suggemntValue.indexOf("-");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"-");
+        suggemntValue.splice(i-1,3,res);
+    }
+    
+
+   while(suggemntValue.includes("+")){
+        let i=suggemntValue.indexOf("+");
+        let res=calc((suggemntValue[i-1]),(suggemntValue[i+1]),"+");
+        suggemntValue.splice(i-1,3,res);
+    }
+    
+return suggemntValue;
+}
+
