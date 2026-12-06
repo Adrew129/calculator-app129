@@ -45,10 +45,7 @@ document.addEventListener("keydown", (event) => {
     else if (key === "Escape") {
         handleCalculatorInput("RESET");
     }
-    else{
-    showCorrectAnswer("Please click required key number");
-    }
-
+    
 });
 
 
