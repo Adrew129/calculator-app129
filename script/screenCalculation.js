@@ -110,12 +110,6 @@ button.addEventListener("click",()=>{
 
 });
 
-
-
-
-
-
-
 function correctAnswer(tokenArray){
 
     suggemntValue=tokenArray;
