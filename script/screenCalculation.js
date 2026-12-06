@@ -13,8 +13,47 @@ let valueOfOperation=["+","-","/","X"];
 document.querySelectorAll('.btn-calc').forEach((button)=>{
 button.addEventListener("click",()=>{
     
-    const buttonValue=button.textContent.trim();
-    if(buttonValue==="RESET"){
+    let buttonValue=button.textContent.trim();
+    handleCalculatorInput(buttonValue);
+
+  });
+
+});
+
+document.addEventListener("keydown", (event) => {
+
+    const key = event.key;
+
+    if (/^[0-9.]$/.test(key)) {
+        handleCalculatorInput(key);
+    }
+
+    else if (["+", "-", "/", "*"].includes(key)) {
+        const operator = key === "*" ? "X" : key;
+        handleCalculatorInput(operator);
+    }
+
+    else if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        handleCalculatorInput("=");
+    }
+
+    else if (key === "Backspace" ||key === "Delete") {
+        handleCalculatorInput("DEL");
+    }
+
+    else if (key === "Escape") {
+        handleCalculatorInput("RESET");
+    }
+    else{
+    showCorrectAnswer("Please click required key number");
+    }
+
+});
+
+
+function handleCalculatorInput(buttonValue){
+     if(buttonValue==="RESET"){
 
         token.splice(0,token.length);
         keyHtml ="";
@@ -106,11 +145,37 @@ button.addEventListener("click",()=>{
 
 
     }
+}
 
-    
-  });
 
-});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function correctAnswer(tokenArray){
 

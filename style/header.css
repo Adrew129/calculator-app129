@@ -65,6 +65,15 @@
     cursor: pointer;
 }
 
-.numbers input[type="radio"]{
-    display: none;
+.numbers input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+}
+.numbers input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--knob);
+    outline-offset: 4px;
+    border-radius: 3px;
 }
