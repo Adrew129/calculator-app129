@@ -7,6 +7,7 @@ let suggemntValue=[];
 const token=[];
 let previousQuestion=[];
 let justCalculated=false;
+let operationClicked=true;
 
 let valueOfOperation=["+","-","/","X"];
 document.querySelectorAll('.btn-calc').forEach((button)=>{
@@ -26,20 +27,28 @@ button.addEventListener("click",()=>{
         if(keyHtml===""||currentValue===""){
             return;
         }
-
+        
         justCalculated=true;
         token.push(currentValue);
         previousQuestion=token;
-        result=correctAnswer(token)[0];
+        result=correctAnswer([...token])[0];
+
+        result=Number.isFinite(result)?parseFloat(result.toPrecision(12)):"Error";
         showCorrectAnswer(result);
-        token.length=0;
+        if(result==="Error"){
+                token.pop();             
+                justCalculated = false;
+                return; 
+        }
         currentValue = String(result);
         keyHtml = String(result);
         addToScreen(keyHtml);
 
     }
     else if(buttonValue==="DEL"){
+        showCorrectAnswer(" ");
     if(keyHtml===""){
+        
         return;
     }
     if(currentValue===""){
@@ -51,13 +60,18 @@ button.addEventListener("click",()=>{
     }
     keyHtml = keyHtml.slice(0,-1);
     addToScreen(keyHtml);
-}
+    }
     else{
         if(valueOfOperation.includes(buttonValue)){
-            token.push(currentValue);
-            token.push(buttonValue);
-            currentValue="";
-            justCalculated=false;
+            if(currentValue===""){
+                showCorrectAnswer("You need number first");
+                return;
+            }
+                token.push(currentValue);
+                token.push(buttonValue);
+                currentValue="";
+                justCalculated=false;
+            
             
         }
         else{
@@ -66,8 +80,13 @@ button.addEventListener("click",()=>{
                 keyHtml = "";
                 token.length = 0;
             }
-                currentValue += buttonValue;
-                justCalculated=false;
+            if(buttonValue==="." && currentValue.includes(".")){
+                showCorrectAnswer("Only one decimal point");
+                return;
+            }
+            
+            currentValue += buttonValue;
+            justCalculated=false;
             
 
         }
@@ -90,6 +109,11 @@ button.addEventListener("click",()=>{
   });
 
 });
+
+
+
+
+
 
 
 function correctAnswer(tokenArray){
