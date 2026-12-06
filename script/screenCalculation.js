@@ -34,12 +34,14 @@ button.addEventListener("click",()=>{
         result=correctAnswer([...token])[0];
 
         result=Number.isFinite(result)?parseFloat(result.toPrecision(12)):"Error";
+    
         showCorrectAnswer(result);
         if(result==="Error"){
                 token.pop();             
                 justCalculated = false;
                 return; 
         }
+        token.length=0;
         currentValue = String(result);
         keyHtml = String(result);
         addToScreen(keyHtml);

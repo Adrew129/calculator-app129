@@ -37,7 +37,7 @@
 .numbers{
     display: flex;
     flex-direction: row;
-    gap: 6px;
+    gap: 8px;
     font-size: 10px;
     color:var(--text);
     font-weight: bold;
@@ -63,4 +63,8 @@
 .number:hover,
 .theme-values:hover{
     cursor: pointer;
+}
+
+.numbers input[type="radio"]{
+    display: none;
 }

@@ -18,3 +18,8 @@
 .answerValue{
     justify-content: end;
 }
+.answer-js{
+    color:var(--knob);
+    font-style: italic;
+    font-size: 26;
+}
